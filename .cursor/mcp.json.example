@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agentops": {
+      "command": "npx",
+      "args": ["-y", "agentops-mcp"],
+      "env": {
+        "AGENTOPS_API_KEY": "your-agentops-api-key"
+      }
+    }
+  }
+}

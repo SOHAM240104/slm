@@ -1,1 +1,4 @@
 .cursor/mcp.json
+.env
+fileops-mcp/.env
+We start with brand-only steps so users aren’t blocked by technical questions; version/model is collected only after “Still stuck” when finer-grained guides are needed.

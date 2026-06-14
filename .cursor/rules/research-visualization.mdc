@@ -1,0 +1,55 @@
+---
+description: Route research data to the right visualization MCP server
+alwaysApply: true
+---
+
+# Research + visualization MCP routing
+
+This project has a **research** MCP (data) and several **visualization** MCPs (charts). Always fetch evidence from `research` first, then visualize with the best-fit chart MCP.
+
+## Workflow
+
+1. Use **research** tools to get structured data (`list_themes`, `theme_timeline`, `search_quotes`, `semantic_search`, wow tools).
+2. Pick **one** visualization MCP based on output type (see table below).
+3. Pass tabular JSON from research into the chart tool — do not invent data.
+4. Prefer **PNG/image** output when available so results render in Cursor chat.
+5. Cite `source_refs` from research in the narrative even when showing charts.
+
+## Which visualization MCP to use
+
+| Research output | MCP server | When to use |
+|-----------------|------------|-------------|
+| Theme counts, timelines, KPIs, comparisons | **antv-chart** | Bar, line, pie, radar, heatmap — fast AntV charts |
+| Custom spec, reproducible grammar-of-graphics | **vegalite** | `save_data` + `visualize_data` with Vega-Lite JSON; PNG output |
+| Contradictions, quote relationships, networks | **graph-engine** | Build nodes/edges from speakers/quotes; D3 viewer at localhost:8765 |
+| Journey maps, system diagrams, conceptual math | **penrose** | Domain/substance/style diagrams, not standard charts |
+
+## Example prompts
+
+```
+Use research theme_timeline for "Search", then antv-chart for a line chart of monthly counts.
+```
+
+```
+Use research find_contradictions for Checkout, then graph-engine to map conflicting speakers as a network.
+```
+
+```
+Use research build_journey_map for Onboarding, then penrose for a conceptual journey diagram.
+```
+
+```
+Use research compare_projects for Checkout vs Onboarding, then vegalite bar chart with the side-by-side counts.
+```
+
+## Server prerequisites
+
+- **research**: `cd research-mcp && python server.py` (port 8001)
+- **viz MCPs**: run `bash scripts/setup_viz_mcps.sh` once, then reload Cursor MCP
+- See [VISUALIZATION.md](../../VISUALIZATION.md) for setup and troubleshooting
+
+## Do not
+
+- Skip research retrieval and chart from memory
+- Use multiple chart MCPs for the same chart unless the first failed
+- Use penrose for simple bar/line charts (use antv-chart or vegalite instead)

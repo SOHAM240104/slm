@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "research": {
+      "url": "http://localhost:8001/mcp",
+      "headers": {
+        "Authorization": "Bearer dev-token"
+      }
+    }
+  }
+}

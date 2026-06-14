@@ -1,4 +1,14 @@
 .cursor/mcp.json
+.cursor/mcp.json.example
 .env
 fileops-mcp/.env
+research-mcp/.env
+research-mcp/data/
+research-mcp/.venv/
+research-mcp/__pycache__/
+viz-mcp/penrose-mcp/node_modules/
+node_modules/
+.venv/
+__pycache__/
+media/
 We start with brand-only steps so users aren’t blocked by technical questions; version/model is collected only after “Still stuck” when finer-grained guides are needed.
